@@ -4,7 +4,6 @@ from datetime import datetime
 
 app = Flask(__name__)
 
-# Database setup
 def init_db():
     conn = sqlite3.connect('history.db')
     c = conn.cursor()
@@ -19,7 +18,6 @@ def init_db():
 
 init_db()
 
-# Text analysis algorithm
 def analyze_text(text):
     words = text.lower().split()
     if len(words) == 0:
@@ -38,7 +36,6 @@ def analyze_text(text):
     else:
         return "Adult", min(90, 70 + adult_score * 5)
 
-# HTML interface (English version, no emojis, with AI accuracy)
 HTML = """
 <!DOCTYPE html>
 <html>
